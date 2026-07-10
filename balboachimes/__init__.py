@@ -11,3 +11,4 @@ Modules:
 """
 
 APP_ID = 'net.mahnamahna.BalboaChimes'
+__version__ = '1.2'

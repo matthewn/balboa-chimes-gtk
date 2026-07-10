@@ -17,7 +17,7 @@ gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
 from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
 
-from . import APP_ID, homewifi, player, schedule
+from . import APP_ID, __version__, homewifi, player, schedule
 from .settings import Settings
 
 
@@ -83,6 +83,11 @@ class ChimesWindow(Adw.ApplicationWindow):
         toolbar = Adw.ToolbarView()
         header = Adw.HeaderBar()
         toolbar.add_top_bar(header)
+
+        menu = Gio.Menu()
+        menu.append('About Balboa Chimes', 'app.about')
+        header.pack_end(Gtk.MenuButton(icon_name='open-menu-symbolic',
+                                       menu_model=menu, primary=True))
 
         self.banner = Adw.Banner(revealed=True)
 
@@ -254,10 +259,35 @@ class BalboaChimesApp(Adw.Application):
                          flags=Gio.ApplicationFlags.DEFAULT_FLAGS)
         self._window = None
 
+    def do_startup(self):
+        Adw.Application.do_startup(self)
+        about = Gio.SimpleAction.new('about', None)
+        about.connect('activate', self._on_about)
+        self.add_action(about)
+
     def do_activate(self):
         if self._window is None:
             self._window = ChimesWindow(self, Settings())
         self._window.present()
+
+    def _on_about(self, _action, _param):
+        dialog = Adw.AboutDialog(
+            application_name='Balboa Chimes',
+            application_icon=APP_ID,
+            version=__version__,
+            developer_name='Matthew E. Newton',
+            website='https://www.mahnamahna.net/balboa/',
+            copyright='© 2026 Matthew E. Newton',
+            license_type=Gtk.License.MIT_X11,
+            comments=(
+                'Balboa Chimes plays carillon-style chimes at times you '
+                'specify. Its audio is a crude but serviceable recording of '
+                'the chimes from the California Tower in Balboa Park in San '
+                'Diego, California. Those chimes are produced by a Maas-Rowe '
+                'carillon that has been in service since 1967.'
+            ),
+        )
+        dialog.present(self._window)
 
 
 def main(argv=None) -> int:
