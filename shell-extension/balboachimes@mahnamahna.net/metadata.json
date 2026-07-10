@@ -1,0 +1,7 @@
+{
+  "uuid": "balboachimes@mahnamahna.net",
+  "name": "Balboa Chimes",
+  "description": "Quick Settings toggle for Balboa Chimes: turn the quarter-hour chimes on/off and flip the \"only at home\" gate. Shares the app's GSettings, so the app UI and the systemd timer stay in sync.",
+  "shell-version": ["45", "46", "47", "48", "49", "50"],
+  "settings-schema": "net.mahnamahna.BalboaChimes"
+}

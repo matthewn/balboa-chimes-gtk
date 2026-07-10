@@ -1,0 +1,13 @@
+[Unit]
+Description=Balboa Chimes — fire on every quarter hour
+
+[Timer]
+# :00, :15, :30, :45 — the AlarmManager schedule from the Android app.
+OnCalendar=*-*-* *:00,15,30,45:00
+# Fire once on resume/boot if we slept through a boundary; fire.py's own
+# lateness guard drops a stale replay so we don't chime at the wrong moment.
+Persistent=true
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

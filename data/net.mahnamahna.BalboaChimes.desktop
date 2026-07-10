@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Balboa Chimes
+Comment=Carillon-style chimes on the quarter hour
+Exec=balboachimes
+Icon=net.mahnamahna.BalboaChimes
+Categories=Utility;GTK;
+Keywords=chime;carillon;clock;bell;
+StartupNotify=true

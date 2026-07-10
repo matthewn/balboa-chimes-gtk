@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <!--
+    Shared source of truth for the app, the timer's fire.py, and the GNOME
+    Shell extension. Defaults mirror the Android app (Settings.kt): master on,
+    all clips armed, quiet hours 22:00-07:00 enabled, home-Wi-Fi gate off.
+
+    Quiet times are stored as minutes-since-midnight (0..1439), exactly like
+    the Android SharedPreferences ints, so the wrap-around logic ports 1:1.
+  -->
+  <schema id="net.mahnamahna.BalboaChimes" path="/net/mahnamahna/BalboaChimes/">
+
+    <key name="enabled" type="b">
+      <default>true</default>
+      <summary>Master on/off</summary>
+      <description>Whether chimes play at all.</description>
+    </key>
+
+    <key name="top-of-hour" type="b">
+      <default>true</default>
+      <summary>Play top.wav at the top of the hour</summary>
+    </key>
+
+    <key name="hour-toll" type="b">
+      <default>true</default>
+      <summary>Toll the hour with ding.wav x N at the top of the hour</summary>
+    </key>
+
+    <key name="half-hour" type="b">
+      <default>true</default>
+      <summary>Play half_past.wav at :30</summary>
+    </key>
+
+    <key name="quarter-hours" type="b">
+      <default>true</default>
+      <summary>Play quarter_past.wav at :15 and quarter_till.wav at :45</summary>
+    </key>
+
+    <key name="quiet-enabled" type="b">
+      <default>true</default>
+      <summary>Honor the quiet-hours window</summary>
+    </key>
+
+    <key name="quiet-start" type="i">
+      <default>1320</default>
+      <summary>Quiet window start, minutes since midnight (default 22:00)</summary>
+      <range min="0" max="1439"/>
+    </key>
+
+    <key name="quiet-end" type="i">
+      <default>420</default>
+      <summary>Quiet window end, minutes since midnight (default 07:00)</summary>
+      <range min="0" max="1439"/>
+    </key>
+
+    <key name="only-at-home" type="b">
+      <default>false</default>
+      <summary>Only chime when connected to the home Wi-Fi network</summary>
+    </key>
+
+    <key name="home-ssid" type="s">
+      <default>'my-home-network'</default>
+      <summary>Wi-Fi SSID consulted when only-at-home is true</summary>
+    </key>
+
+  </schema>
+</schemalist>

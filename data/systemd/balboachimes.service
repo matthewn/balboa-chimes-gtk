@@ -1,0 +1,7 @@
+[Unit]
+Description=Balboa Chimes — play the chime for this quarter hour
+
+[Service]
+Type=oneshot
+# fire.py reads the clock, evaluates the gates, and plays or exits silently.
+ExecStart=%h/.local/bin/balboachimes-fire
