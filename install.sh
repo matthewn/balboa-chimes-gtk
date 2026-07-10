@@ -14,6 +14,7 @@ BIN_DIR="$HOME/.local/bin"
 LIB_DIR="$DATA_HOME/balboachimes"           # package + sounds live here
 SCHEMA_DIR="$DATA_HOME/glib-2.0/schemas"
 DESKTOP_DIR="$DATA_HOME/applications"
+ICON_BASE="$DATA_HOME/icons/hicolor"
 UNIT_DIR="$CONFIG_HOME/systemd/user"
 
 echo "Installing Balboa Chimes to $LIB_DIR"
@@ -42,6 +43,17 @@ chmod +x "$BIN_DIR/balboachimes" "$BIN_DIR/balboachimes-fire"
 mkdir -p "$SCHEMA_DIR"
 cp "$SRC/data/$APP_ID.gschema.xml" "$SCHEMA_DIR/"
 glib-compile-schemas "$SCHEMA_DIR"
+
+# --- app icon ---------------------------------------------------------------
+# Install PNGs at the standard hicolor sizes so the .desktop's Icon=$APP_ID
+# resolves in the GNOME launcher.
+cp -r "$SRC/data/icons/hicolor/." "$ICON_BASE/"
+# gtk-update-icon-cache needs an index.theme in the target dir; borrow the
+# system one if this per-user hicolor tree doesn't have its own yet.
+if [ ! -f "$ICON_BASE/index.theme" ] && [ -f /usr/share/icons/hicolor/index.theme ]; then
+    cp /usr/share/icons/hicolor/index.theme "$ICON_BASE/"
+fi
+gtk-update-icon-cache -f -t "$ICON_BASE" 2>/dev/null || true
 
 # --- desktop entry ----------------------------------------------------------
 mkdir -p "$DESKTOP_DIR"

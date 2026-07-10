@@ -20,6 +20,9 @@ systemctl --user daemon-reload 2>/dev/null || true
 rm -rf "$DATA_HOME/balboachimes"
 rm -f "$BIN_DIR/balboachimes" "$BIN_DIR/balboachimes-fire"
 rm -f "$DATA_HOME/applications/$APP_ID.desktop"
+ICON_BASE="$DATA_HOME/icons/hicolor"
+find "$ICON_BASE" -type f \( -name "$APP_ID.png" -o -name "$APP_ID.svg" \) -delete 2>/dev/null || true
+gtk-update-icon-cache -f -t "$ICON_BASE" 2>/dev/null || true
 
 rm -f "$SCHEMA_DIR/$APP_ID.gschema.xml"
 glib-compile-schemas "$SCHEMA_DIR" 2>/dev/null || true
