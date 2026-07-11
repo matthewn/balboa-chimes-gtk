@@ -27,4 +27,12 @@ gtk-update-icon-cache -f -t "$ICON_BASE" 2>/dev/null || true
 rm -f "$SCHEMA_DIR/$APP_ID.gschema.xml"
 glib-compile-schemas "$SCHEMA_DIR" 2>/dev/null || true
 
+# --- GNOME Shell extension --------------------------------------------------
+# Always attempt removal (harmless if it was never installed) via the
+# extension's own uninstaller, so its teardown stays the single source of truth.
+SRC="$(cd "$(dirname "$0")" && pwd)"
+if [ -x "$SRC/shell-extension/uninstall.sh" ]; then
+    "$SRC/shell-extension/uninstall.sh" || true
+fi
+
 echo "Uninstalled. Preferences in dconf were left intact."

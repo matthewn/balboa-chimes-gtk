@@ -66,6 +66,20 @@ cp "$SRC/data/systemd/balboachimes.timer" "$UNIT_DIR/"
 systemctl --user daemon-reload
 systemctl --user enable --now balboachimes.timer
 
+# --- GNOME Shell extension (Quick Settings tile) ----------------------------
+# Only useful under GNOME Shell, and it's an independent deliverable with its
+# own installer, so delegate rather than duplicate its logic here.
+if command -v gnome-shell >/dev/null 2>&1 \
+        && [[ "${XDG_CURRENT_DESKTOP:-}" == *GNOME* ]]; then
+    echo
+    echo "GNOME Shell detected — installing the Quick Settings extension..."
+    "$SRC/shell-extension/install.sh"
+else
+    echo
+    echo "GNOME Shell not detected — skipping the Quick Settings extension."
+    echo "Install it later with: shell-extension/install.sh"
+fi
+
 echo
 echo "Done. The chime timer is active:"
 systemctl --user --no-pager status balboachimes.timer || true
