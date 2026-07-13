@@ -4,9 +4,11 @@ Description=Balboa Chimes — fire on every quarter hour
 [Timer]
 # :00, :15, :30, :45 — the AlarmManager schedule from the Android app.
 OnCalendar=*-*-* *:00,15,30,45:00
-# Fire once on resume/boot if we slept through a boundary; fire.py's own
-# lateness guard drops a stale replay so we don't chime at the wrong moment.
-Persistent=true
+# Persistent=false on purpose: a chime is a moment, not a task to catch up on.
+# If the machine is suspended/off across a boundary, that quarter is simply
+# gone — systemd must NOT replay it on resume/boot. The :15 chimes play at
+# :15 or never. fire.py keeps a tiny jitter guard as belt-and-suspenders.
+Persistent=false
 AccuracySec=1s
 
 [Install]

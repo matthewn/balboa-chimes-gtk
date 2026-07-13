@@ -56,8 +56,10 @@ Replaces AlarmManager / ChimeReceiver / BootReceiver.
 
 1. **`fire.py`** — `python -m balboachimes.fire`: read wall clock →
    `schedule.evaluate()` → play or exit silently. No GTK import.
-2. **`balboachimes.timer`** — `OnCalendar=*:00,15,30,45`, `Persistent=true`
-   (covers missed fires after suspend/off).
+2. **`balboachimes.timer`** — `OnCalendar=*:00,15,30,45`, `Persistent=false`
+   (a chime is a moment, not a task to catch up on: a quarter missed during
+   suspend/off is gone, never replayed on resume). `fire.py` keeps a tiny
+   ±1-min jitter guard so only a real boundary fire chimes.
 3. **`balboachimes.service`** — `Type=oneshot` running `fire.py`.
 
 Milestone: `systemctl --user enable --now balboachimes.timer`; chimes fire on
@@ -116,8 +118,9 @@ unnecessary.
 
 ## Risks / watch-items
 
-- **Suspend/resume:** verify `Persistent=true` fires once on wake without
-  spamming missed quarters; may need a "skip if >X min late" guard in `fire.py`.
+- **Suspend/resume:** `Persistent=false` means a quarter slept through is
+  simply skipped — the desired behavior (chimes play on the boundary or never,
+  never late). `fire.py`'s ±1-min jitter guard is belt-and-suspenders.
 - **NM SSID access:** confirm `NM.Client` works without extra privilege; keep
   the `nmcli` fallback.
 - **Extension ↔ Shell version churn:** extensions break across GNOME releases;

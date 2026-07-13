@@ -14,8 +14,10 @@ This port was scoped in a conversation about the Android app (`../balboa/`,
 see its `CLAUDE.md` for the original spec). Key decisions locked there:
 
 - **Scheduling:** systemd **user timer** (`OnCalendar=*:00,15,30,45`,
-  `Persistent=true`) firing a lightweight `fire.py`, NOT an always-running
-  process. This is the AlarmManager/BootReceiver analog.
+  `Persistent=false`) firing a lightweight `fire.py`, NOT an always-running
+  process. This is the AlarmManager/BootReceiver analog. A chime is a moment,
+  not a task to catch up on: a quarter missed during suspend/off is never
+  replayed — chimes play on the boundary or never, never late.
 - **Notification dropped entirely** — no playing notification, no Stop action,
   no foreground-service survival logic.
 - **Ringer mode dropped** — system volume/mute takes care of itself; no

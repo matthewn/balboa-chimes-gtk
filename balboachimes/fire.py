@@ -14,11 +14,11 @@ from __future__ import annotations
 import sys
 from datetime import datetime
 
-# Guard against Persistent=true replaying a long-missed quarter after the
-# machine was suspended/off: if we're woken well past our boundary, the moment
-# has passed — skip rather than chime at a wrong-sounding time. A late wake of
-# a few minutes still maps back to its quarter (see schedule._scheduled_minute).
-MAX_LATENESS_MIN = 5
+# A chime is a moment: the :15 chimes play at :15 or never. The timer no
+# longer replays missed quarters (Persistent=false), so every run should land
+# within a second or two of its boundary. This guard only absorbs process/
+# scheduler jitter — anything beyond it is not our boundary, so stay silent.
+MAX_JITTER_MIN = 1
 
 
 def main(argv=None) -> int:
@@ -28,11 +28,13 @@ def main(argv=None) -> int:
 
     now = datetime.now()
 
-    # How far past the most recent quarter boundary are we?
+    # How far past the most recent quarter boundary are we? A systemd timer
+    # only ever fires at or after its OnCalendar time, so lateness is the only
+    # direction that matters. Beyond jitter, this isn't our boundary — the
+    # moment has passed, so stay silent rather than chime late.
     lateness = now.minute % 15
-    if lateness > MAX_LATENESS_MIN and (15 - lateness) > MAX_LATENESS_MIN:
-        # Neither just-after a quarter nor about to hit one: a stale replay.
-        print(f'balboachimes.fire: {lateness}m off a quarter; skipping stale fire')
+    if lateness > MAX_JITTER_MIN:
+        print(f'balboachimes.fire: {lateness}m past a quarter; not our moment, skipping')
         return 0
 
     settings = Settings()
